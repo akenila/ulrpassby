@@ -1,0 +1,157 @@
+def parse_short_url(short_url):
+    """Trích xuất domain và alias từ short URL"""
+    try:
+        parsed = urlparse(short_url)
+        domain = parsed.netloc
+        path = parsed.path.strip('/')
+        
+        # Lấy alias từ path (phần cuối cùng sau dấu /)
+        alias = path.split('/')[-1] if path else None
+        
+        return domain, alias
+    except Exception as e:
+        return None, None
+
+def bypass_vuotlink(alias):
+    """Bypass link từ vuotlink.vip"""
+    url = f"https://vuotlink.vip/links/gosl/?alias={alias}"
+    
+    headers = {
+        "accept": "*/*",
+        "accept-language": "vi,en-US;q=0.9,en;q=0.8",
+        "content-type": "application/x-www-form-urlencoded; charset=UTF-8",
+        "origin": "https://vuotlink.vip",
+        "priority": "u=1, i",
+        "referer": f"https://vuotlink.vip/{alias}",
+        "sec-ch-ua": '"Chromium";v="142", "Microsoft Edge";v="142", "Not_A Brand";v="99"',
+        "sec-ch-ua-mobile": "?0",
+        "sec-ch-ua-platform": '"Windows"',
+        "sec-fetch-dest": "empty",
+        "sec-fetch-mode": "cors",
+        "sec-fetch-site": "same-origin",
+        "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36 Edg/142.0.0.0",
+        "x-csrf-token": "d15464542adf9e7c2511bb974236938424a9d2400b57ecc6f5f2fd29f5aff6f72676af95b7edb874cb8212ab7c9f03c653381cbc2b4d1101e863b13f5558ed6a",
+        "x-requested-with": "XMLHttpRequest"
+    }
+    
+    cookies = {
+        "lang": "vi_VN",
+        "csrfToken": "d15464542adf9e7c2511bb974236938424a9d2400b57ecc6f5f2fd29f5aff6f72676af95b7edb874cb8212ab7c9f03c653381cbc2b4d1101e863b13f5558ed6a",
+        "cf_clearance": "d9Xa..QhNsGrBuLWL4vBQKO3CF6VaxOo9.xnqwIw6UU-1765715828-1.2.1.1-.4gwi.E.0eNpAAnX7kNgRKp2CutFciW40tTDcn4SSJAeUvupxM7w.QyU20EqAeXMWi2_fAw8Adg68KTv2o0VgFTADnAxkDtmtph9o4eIyFP9hOS.DVkAjC9oCN0NIvqRten1kfPC5D82v9fjKILfOofDOrWNs1z_KNjGE1BpM0kUBoBUi19T1DcoSg.VkxCAJoOtb4OIWtHHasJZd7gd6bu.hOD9dPybmmGnL.2WolI",
+        "CAKEPHP": "0ac0814a9be460f4a0ced1b297892e61",
+        "announcement_viewed_1": "viewed",
+        "shorten_form_hidden": "false",
+        "ref3TX6FU": "NGU2MmYwMjc0N2ViNmMwYTY3ZWQ1Y2ZjZmRiMWFhNmZkZDk3MjMyYzY3NGYzMTM3ZjUwZTQ2MjQzYzA5MDcyYue1ZCBVgrZSecwBsE132Ewm7Xs1RjVzQPuY2+JG33jX",
+        "app_visitor": "Q2FrZQ==.ODYzYWFkYmYxNGJmNDJlNWVlYmZjOTYxODJiMTg2MzQwNTM1NTEyMjkyNDRjNTI2YWI1ZTcxNTIzMTIzM2IzM19Lw/tAA1h+Y14tR31ZnT69K6mxpYi8DzZFZrpf0Okbh1Z+O2tjGKNkzhk8ubFATYJ3e5EQ3al5hnd7iiEapvAgPMBoIA6oEupxmqQURUSq",
+        "ab": "2"
+    }
+    
+    data = {
+        "ad_form_data": "Nzk5N2YzZjEzZTRlZTc1YzY0NjJiYmQ1NTUwMmQ2Y2Y5MjEwZDk3YWMwZWQ1OTYzMGJjOWRiYjU3OWRiOGQ0MJEIyZeWwv7hKSTUlHx5ANO0H3CDtlKDgwt8pKQcdKlfKq6VUxolvQbmah9FJZggvGUGO9khEfnZhtFT/BND+cqmDm3uKPuEGcC3H3iy4NpvXVW80W/dk5mB0lmlZHgfqTNLflc43xRgG3O9lDCO+n2G6lkXaGPHcGzmA3wpp7X2Zu7LlgfaNip1RQ6SXSbj17RBJkiFOVcE7DlRqSJ74bjSr/IvJxR3q0jONYu0GvxC+t/vL7C9XpsSDl5OTg+2cqLD9XQuD8sxGoeSAZFG2qAz3OshiilPV/lWPAT2rwwi1VG9CEDCuHXEIZpY732LD0BlZvlFrk2yiU2GZAoCR8A="
+    }
+    
+    try:
+        response = requests.post(url, headers=headers, cookies=cookies, data=data, timeout=10)
+        if response.status_code == 200:
+            result = response.json()
+            return result.get('url', 'Không tìm thấy URL trong phản hồi')
+        else:
+            return f"Lỗi: Mã trạng thái {response.status_code}"
+    except Exception as e:
+        return f"Lỗi khi xử lý: {str(e)}"
+
+def bypass_oklink(alias):
+    """Bypass link từ oklink.cfd"""
+    # Tương tự như vuotlink, có thể cần điều chỉnh headers/cookies cho oklink.cfd
+    # Tạm thời sử dụng logic tương tự
+    url = f"https://oklink.cfd/links/gosl/?alias={alias}"
+    
+    headers = {
+        "accept": "*/*",
+        "accept-language": "vi,en-US;q=0.9,en;q=0.8",
+        "content-type": "application/x-www-form-urlencoded; charset=UTF-8",
+        "origin": "https://oklink.cfd",
+        "priority": "u=1, i",
+        "referer": f"https://oklink.cfd/{alias}",
+        "sec-ch-ua": '"Chromium";v="142", "Microsoft Edge";v="142", "Not_A Brand";v="99"',
+        "sec-ch-ua-mobile": "?0",
+        "sec-ch-ua-platform": '"Windows"',
+        "sec-fetch-dest": "empty",
+        "sec-fetch-mode": "cors",
+        "sec-fetch-site": "same-origin",
+        "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36 Edg/142.0.0.0",
+        "x-requested-with": "XMLHttpRequest"
+    }
+    
+    try:
+        response = requests.post(url, headers=headers, timeout=10)
+        if response.status_code == 200:
+            result = response.json()
+            return result.get('url', 'Không tìm thấy URL trong phản hồi')
+        else:
+            return f"Lỗi: Mã trạng thái {response.status_code}"
+    except Exception as e:
+        return f"Lỗi khi xử lý: {str(e)}"
+
+def main():
+    """Menu chính"""
+    print("=" * 60)
+    print("  CHƯƠNG TRÌNH BYPASS SHORT URL")
+    print("=" * 60)
+    print("Hỗ trợ: vuotlink.vip")
+    print("=" * 60)
+    print()
+    
+    while True:
+        print("\n" + "-" * 60)
+        print("MENU:")
+        print("1. Nhập link để bypass")
+        print("2. Thoát")
+        print("-" * 60)
+        
+        choice = input("\nChọn lựa chọn (1/2): ").strip()
+        
+        if choice == "1":
+            short_url = input("\nNhập link (ví dụ: https://vuotlink.vip/RiQ3): ").strip()
+            
+            if not short_url:
+                print("❌ Link không được để trống!")
+                continue
+            
+            # Parse URL
+            domain, alias = parse_short_url(short_url)
+            
+            if not domain or not alias:
+                print("❌ Link không hợp lệ! Vui lòng nhập đúng định dạng.")
+                continue
+            
+            print(f"\n🔍 Đang xử lý...")
+            print(f"   Domain: {domain}")
+            print(f"   Alias: {alias}")
+            
+            # Xử lý theo domain
+            if "vuotlink.vip" in domain:
+                result = bypass_vuotlink(alias)
+            elif "oklink.cfd" in domain:
+                result = bypass_oklink(alias)
+            else:
+                print(f"❌ Domain '{domain}' chưa được hỗ trợ!")
+                print("   Chỉ hỗ trợ: vuotlink.vip và oklink.cfd")
+                continue
+            
+            # Hiển thị kết quả
+            print("\n" + "=" * 60)
+            print("KẾT QUẢ:")
+            print("=" * 60)
+            print(f"✅ URL thực tế: {result}")
+            print("=" * 60)
+            
+        elif choice == "2":
+            print("\n👋 Cảm ơn bạn đã sử dụng chương trình!")
+            break
+        else:
+            print("❌ Lựa chọn không hợp lệ! Vui lòng chọn 1 hoặc 2.")
+
+if __name__ == "__main__":
+    main()
+
