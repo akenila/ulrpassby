@@ -1,11 +1,8 @@
 def parse_short_url(short_url):
-    """Trích xuất domain và alias từ short URL"""
     try:
         parsed = urlparse(short_url)
         domain = parsed.netloc
         path = parsed.path.strip('/')
-        
-        # Lấy alias từ path (phần cuối cùng sau dấu /)
         alias = path.split('/')[-1] if path else None
         
         return domain, alias
@@ -13,7 +10,6 @@ def parse_short_url(short_url):
         return None, None
 
 def bypass_vuotlink(alias):
-    """Bypass link từ vuotlink.vip"""
     url = f"https://vuotlink.vip/links/gosl/?alias={alias}"
     
     headers = {
@@ -61,9 +57,6 @@ def bypass_vuotlink(alias):
         return f"Lỗi khi xử lý: {str(e)}"
 
 def bypass_oklink(alias):
-    """Bypass link từ oklink.cfd"""
-    # Tương tự như vuotlink, có thể cần điều chỉnh headers/cookies cho oklink.cfd
-    # Tạm thời sử dụng logic tương tự
     url = f"https://oklink.cfd/links/gosl/?alias={alias}"
     
     headers = {
@@ -136,7 +129,7 @@ def main():
                 result = bypass_oklink(alias)
             else:
                 print(f"❌ Domain '{domain}' chưa được hỗ trợ!")
-                print("   Chỉ hỗ trợ: vuotlink.vip và oklink.cfd")
+                print("   Chỉ hỗ trợ: vuotlink.vip")
                 continue
             
             # Hiển thị kết quả
